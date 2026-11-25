@@ -8,7 +8,8 @@
       "telemetry_property": {
         "slug": "cron",
         "name": "Sentin8:Cron Platform Telemetry"
-      }
+      },
+      "exposure": "internal"
     }
   ]
 }
