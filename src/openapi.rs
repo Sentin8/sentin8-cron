@@ -10,7 +10,7 @@
 //! (OAPEC design §2: the spec covers every route the router serves; the
 //! drift guard in `tests/` asserts both directions).
 //!
-//! The RFW POST-alias of schedule deletion (`POST /v1/schedules/{id}/delete`)
+//! The SDUI POST-alias of schedule deletion (`POST /v1/schedules/{id}/delete`)
 //! cannot reuse `handlers::delete_schedule` (one annotated handler = one
 //! path in the spec), so the wrapper module below pins the alias path with
 //! its own annotation and delegates to the same handler body.
@@ -19,12 +19,12 @@ use utoipa::OpenApi;
 
 use crate::handlers;
 
-/// Thin annotated POST-alias wrappers (Dash 28.14 - the RFW renderer is
+/// Thin annotated POST-alias wrappers (Dash 28.14 - the SDUI renderer is
 /// POST-only): same handler body, alias path.
-pub mod rfw_aliases {
+pub mod sdui_aliases {
     use crate::handlers;
 
-    /// `POST /v1/schedules/{id}/delete` - RFW renderer alias of
+    /// `POST /v1/schedules/{id}/delete` - SDUI renderer alias of
     /// `DELETE /v1/schedules/{id}` (same operation, same gates).
     #[utoipa::path(
         post,
@@ -72,7 +72,7 @@ pub mod rfw_aliases {
         handlers::get_schedule,
         handlers::update_schedule,
         handlers::delete_schedule,
-        rfw_aliases::delete_schedule_alias,
+        sdui_aliases::delete_schedule_alias,
         handlers::pause_schedule,
         handlers::resume_schedule,
         handlers::list_jobs,

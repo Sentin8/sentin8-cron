@@ -94,7 +94,7 @@ pub fn routes(
 ) -> axum::Router<crate::handlers::AppState> {
     router
         .route("/v1/health", get(handlers::health))
-        // ── Admin UI (RFW) ─────────────────────────────────────────────────
+        // ── Admin UI (SDUI) ─────────────────────────────────────────────────
         .route("/v1/admin/ui/{*page}", get(crate::admin_ui::get_admin_ui))
         .route("/v1/admin/{resource}", get(crate::admin_ui::get_admin_data))
         // Schedules
@@ -110,10 +110,10 @@ pub fn routes(
         )
         .route("/v1/schedules/{id}/pause", post(handlers::pause_schedule))
         .route("/v1/schedules/{id}/resume", post(handlers::resume_schedule))
-        // POST alias for RFW row_action_post (renderer only supports POST)
+        // POST alias for SDUI row_action_post (renderer only supports POST)
         .route(
             "/v1/schedules/{id}/delete",
-            post(crate::openapi::rfw_aliases::delete_schedule_alias),
+            post(crate::openapi::sdui_aliases::delete_schedule_alias),
         )
         // Jobs
         .route("/v1/jobs", get(handlers::list_jobs))

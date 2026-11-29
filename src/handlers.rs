@@ -134,7 +134,7 @@ fn default_max_retries() -> i32 {
 /// Normalize a client-supplied `target_config` into a JSON OBJECT (cron
 /// DESIGN §3): blank strings, JSON-null and missing values become `{}`;
 /// a JSON-encoded string (`"{\"baseUrl\":...}"`) is parsed through - the
-/// RFW admin form sends TEXT, and without this unwrap the empty-string
+/// SDUI admin form sends TEXT, and without this unwrap the empty-string
 /// case persisted a bare string that only surfaced as a per-tick ticker
 /// failure. Any other non-object shape is a 400.
 fn normalize_target_config(v: serde_json::Value) -> Result<serde_json::Value, String> {

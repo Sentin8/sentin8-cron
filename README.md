@@ -36,7 +36,7 @@ trace archiving) here instead of running embedded schedulers.
 graph TD
     subgraph Control plane
         A[POST/GET/DELETE /v1/schedules] --> B[(cron.schedules - RLS env-scoped)]
-        C[Admin RFW UI] --> A
+        C[Admin SDUI UI] --> A
     end
     subgraph Execution
         D[Ticker loop - leader elected via Valkey lease] --> E[Scan active schedules]
