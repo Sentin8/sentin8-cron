@@ -1487,7 +1487,7 @@
               "string",
               "null"
             ],
-            "description": "IANA zone the cron_expression's wall-clock fields match against\n(CRON-6, cron README §7). Default 'UTC'. Rejected at create time\nwhen unparseable."
+            "description": "IANA zone the cron_expression's wall-clock fields match against\n(cron README §7). Default 'UTC'. Rejected at create time\nwhen unparseable."
           }
         }
       },

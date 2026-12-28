@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS cron.schedules (
     target_config   JSONB NOT NULL DEFAULT '{}',       -- {baseUrl, authToken, internalPath}
     status          TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'paused', 'deleted', 'completed')),
     kind            TEXT NOT NULL DEFAULT 'recurring' CHECK (kind IN ('recurring', 'once')),
-    -- CRON-6 (cron README §7): IANA zone the cron_expression's wall-clock
+    -- (cron README §7): IANA zone the cron_expression's wall-clock
     -- fields match against. 'UTC' preserves the legacy behavior.
     timezone        TEXT NOT NULL DEFAULT 'UTC',
     last_run_at     TIMESTAMPTZ,

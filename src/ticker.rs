@@ -279,7 +279,7 @@ async fn process_pending_job(
 }
 
 /// Next fire time strictly after now, evaluated in the schedule's IANA
-/// timezone (CRON-6, cron README §7). The wall-clock fields match local
+/// timezone (cron README §7). The wall-clock fields match local
 /// time in `timezone`; the result is a UTC instant. Falls back to one
 /// hour ahead when the expression is unparseable - that case is rejected
 /// at create time; the fallback only guards legacy rows. An unparseable

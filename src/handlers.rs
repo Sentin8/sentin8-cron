@@ -118,7 +118,7 @@ pub struct CreateScheduleRequest {
     #[serde(default)]
     pub fire_at: Option<chrono::DateTime<chrono::Utc>>,
     /// IANA zone the cron_expression's wall-clock fields match against
-    /// (CRON-6, cron README §7). Default 'UTC'. Rejected at create time
+    /// (cron README §7). Default 'UTC'. Rejected at create time
     /// when unparseable.
     #[serde(default)]
     pub timezone: Option<String>,
@@ -216,7 +216,7 @@ pub async fn create_schedule(
     let once = req.kind.as_deref() == Some("once");
     let expr = crate::cron_expr::CronExpr::parse(&req.cron_expression)
         .map_err(|e| (StatusCode::BAD_REQUEST, e.to_string()))?;
-    // CRON-6: validate the IANA zone at create time - a bad zone is a 400,
+    // validate the IANA zone at create time - a bad zone is a 400,
     // not a runtime surprise on every tick.
     let timezone = req.timezone.clone().unwrap_or_else(|| "UTC".to_string());
     if timezone.parse::<chrono_tz::Tz>().is_err() {
@@ -572,7 +572,7 @@ async fn resume_schedule_inner(
     .map_err(err_db)?
     .ok_or_else(|| (StatusCode::NOT_FOUND, "schedule not found".into()))?;
     let expr: String = row.get("cron_expression");
-    // CRON-6: evaluate the resume fire time in the schedule's timezone
+    // evaluate the resume fire time in the schedule's timezone
     // (a row seeded before the column exists reads as the column default).
     let tz: String = row
         .try_get::<String, _>("timezone")
@@ -678,7 +678,7 @@ pub async fn resume_schedule(
     let env_id = resolve_env_id(&a, &q)?;
     let mut tx = begin_tenant_tx(&state.pool, env_id).await?;
     // Recompute the next fire time from now - a paused schedule does not
-    // fire for misses during the pause. CRON-6: evaluated in the
+    // fire for misses during the pause.: evaluated in the
     // schedule's timezone.
     let row = sqlx::query(
         "SELECT cron_expression, timezone FROM schedules WHERE id = $1 AND env_id = $2",

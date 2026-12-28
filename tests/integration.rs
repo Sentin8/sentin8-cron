@@ -3,7 +3,7 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Sentin8:Cron
 // SPDX-License-Identifier: Apache-2.0
 
-// Cron unit/integration tests - testing-strategy §3 (TEST-1..4 in
+// Cron unit/integration tests - testing-strategy §3 (in
 // services/cron/BACKLOG.md).
 //
 // The ticker loop (`ticker.rs`) is DB-bound, but its pure seams are
@@ -14,14 +14,14 @@
 //      rejection, URL assembly from target_config, and the self-contained
 //      envelope payload (verifiable against a local listener).
 //   3. `cron_expr` - cron expression parsing + next-fire computation
-//      (CRON-HARD-1, unblocks TEST-1).
+// (unblocks).
 //   4. Backoff progression - 60s × 2^retry capped at 1h.
 //
 // Request/response shapes of the handlers are exercised through serde
 // roundtrips (`CreateScheduleRequest`, `ScheduleResponse`, `JobResponse`,
 // `DlqResponse`) - the wire-format layer of the cron API.
 //
-// Pure tests run under `make test-rust`; DB-backed tests (TEST-2/TEST-3)
+// Pure tests run under `make test-rust`; DB-backed tests
 // live at the bottom and runtime-skip when PostgreSQL is unreachable.
 
 use serde_json::json;
@@ -378,7 +378,7 @@ fn target_env_query_missing_env_rejected() {
     assert!(resolved.is_none(), "invalid uuid must not resolve");
 }
 
-// ── Cron expression parsing (CRON-HARD-1 / TEST-1) ────────────────────
+// ── Cron expression parsing ────────────────────
 
 fn utc(s: &str) -> chrono::DateTime<chrono::Utc> {
     chrono::DateTime::parse_from_rfc3339(s)
@@ -468,7 +468,7 @@ fn cron_rejects_bad_expressions() {
     }
 }
 
-// ── DB-backed: CRUD + RLS + ticker bookkeeping (TEST-2 / TEST-3) ──────
+// ── DB-backed: CRUD + RLS + ticker bookkeeping ──────
 
 /// Runtime-skip pattern (testing-strategy §3.2): connect attempt; on
 /// failure print one skip line and return None.

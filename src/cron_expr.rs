@@ -226,7 +226,7 @@ impl CronExpr {
     }
 
     /// Next fire time strictly after `after`, evaluated in the schedule's
-    /// IANA timezone (CRON-6, cron README §7): the wall-clock fields
+    /// IANA timezone (cron README §7): the wall-clock fields
     /// (minute/hour/dom/month/dow) match against LOCAL time in `tz`; the
     /// returned instant is UTC. DST is resolved by chrono-tz - an ambiguous
     /// local time maps to the earlier (fold 0) instant. `tz` `"UTC"` or an
