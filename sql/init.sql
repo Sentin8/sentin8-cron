@@ -86,7 +86,7 @@ CREATE OR REPLACE FUNCTION cron.due_schedules()
 RETURNS TABLE (id UUID, domain TEXT, schedule_type TEXT, cron_expression TEXT,
                target_config JSONB, env_id UUID, retry_count INTEGER,
                max_retries INTEGER, kind TEXT, timezone TEXT)
-LANGUAGE sql SECURITY DEFINER STABLE SET search_path = public AS $$
+LANGUAGE sql SECURITY DEFINER STABLE SET search_path = cron, public, pg_temp AS $$
     SELECT s.id, s.domain, s.schedule_type, s.cron_expression, s.target_config,
            s.env_id, s.retry_count, s.max_retries, s.kind, s.timezone
       FROM cron.schedules s
@@ -105,39 +105,39 @@ ALTER TABLE cron.dlq FORCE ROW LEVEL SECURITY;
 -- RLS policies
 DROP POLICY IF EXISTS cron_schedules_select ON cron.schedules;
 CREATE POLICY cron_schedules_select ON cron.schedules
-    FOR SELECT USING (sentin8_current_env_id() = env_id);
+    FOR SELECT USING (sentin8_context_initialized() AND sentin8_current_env_id() = env_id);
 DROP POLICY IF EXISTS cron_schedules_insert ON cron.schedules;
 CREATE POLICY cron_schedules_insert ON cron.schedules
-    FOR INSERT WITH CHECK (sentin8_current_env_id() = env_id);
+    FOR INSERT WITH CHECK (sentin8_context_initialized() AND sentin8_current_env_id() = env_id);
 DROP POLICY IF EXISTS cron_schedules_update ON cron.schedules;
 CREATE POLICY cron_schedules_update ON cron.schedules
-    FOR UPDATE USING (sentin8_current_env_id() = env_id);
+    FOR UPDATE USING (sentin8_context_initialized() AND sentin8_current_env_id() = env_id);
 DROP POLICY IF EXISTS cron_schedules_delete ON cron.schedules;
 CREATE POLICY cron_schedules_delete ON cron.schedules
-    FOR DELETE USING (sentin8_current_env_id() = env_id);
+    FOR DELETE USING (sentin8_context_initialized() AND sentin8_current_env_id() = env_id);
 
 DROP POLICY IF EXISTS cron_jobs_select ON cron.jobs;
 CREATE POLICY cron_jobs_select ON cron.jobs
-    FOR SELECT USING (sentin8_current_env_id() = env_id);
+    FOR SELECT USING (sentin8_context_initialized() AND sentin8_current_env_id() = env_id);
 DROP POLICY IF EXISTS cron_jobs_insert ON cron.jobs;
 CREATE POLICY cron_jobs_insert ON cron.jobs
-    FOR INSERT WITH CHECK (sentin8_current_env_id() = env_id);
+    FOR INSERT WITH CHECK (sentin8_context_initialized() AND sentin8_current_env_id() = env_id);
 DROP POLICY IF EXISTS cron_jobs_update ON cron.jobs;
 CREATE POLICY cron_jobs_update ON cron.jobs
-    FOR UPDATE USING (sentin8_current_env_id() = env_id);
+    FOR UPDATE USING (sentin8_context_initialized() AND sentin8_current_env_id() = env_id);
 
 DROP POLICY IF EXISTS cron_dlq_select ON cron.dlq;
 CREATE POLICY cron_dlq_select ON cron.dlq
-    FOR SELECT USING (sentin8_current_env_id() = env_id);
+    FOR SELECT USING (sentin8_context_initialized() AND sentin8_current_env_id() = env_id);
 DROP POLICY IF EXISTS cron_dlq_insert ON cron.dlq;
 CREATE POLICY cron_dlq_insert ON cron.dlq
-    FOR INSERT WITH CHECK (sentin8_current_env_id() = env_id);
+    FOR INSERT WITH CHECK (sentin8_context_initialized() AND sentin8_current_env_id() = env_id);
 DROP POLICY IF EXISTS cron_dlq_update ON cron.dlq;
 CREATE POLICY cron_dlq_update ON cron.dlq
-    FOR UPDATE USING (sentin8_current_env_id() = env_id);
+    FOR UPDATE USING (sentin8_context_initialized() AND sentin8_current_env_id() = env_id);
 DROP POLICY IF EXISTS cron_dlq_delete ON cron.dlq;
 CREATE POLICY cron_dlq_delete ON cron.dlq
-    FOR DELETE USING (sentin8_current_env_id() = env_id);
+    FOR DELETE USING (sentin8_context_initialized() AND sentin8_current_env_id() = env_id);
 
 -- ── Grants ──
 
