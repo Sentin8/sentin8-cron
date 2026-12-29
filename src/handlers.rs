@@ -94,6 +94,10 @@ fn resolve_env_id(a: &auth::AuthContext, q: &TargetEnvQuery) -> Result<Uuid, (St
         .as_deref()
         .and_then(|s| Uuid::parse_str(s).ok())
     {
+        // Cross-env authority (hardening §3.23.4): the shared rule - own
+        // env, platform admin, enrolled certificate workload, or a
+        // delegated token minted for the target env.
+        a.authorize_target_env(id)?;
         return Ok(id);
     }
     Ok(a.env_id())
